@@ -85,6 +85,13 @@ std::string generateCMake(const ProjectConfig& config) {
     content += "set(CMAKE_CXX_STANDARD " + config.cppStandard + ")\n";
     content += "set(CMAKE_CXX_STANDARD_REQUIRED ON)\n\n";
 
+    // === ДОБАВЛЕНО: Явное указание папки для EXE файлов ===
+    // Все exe будут попадать в папку build/bin/ (или build/bin/Debug)
+    content += "set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY \"${CMAKE_BINARY_DIR}/bin\")\n";
+    content += "set(CMAKE_LIBRARY_OUTPUT_DIRECTORY \"${CMAKE_BINARY_DIR}/bin\")\n";
+    content += "set(CMAKE_RUNTIME_OUTPUT_DIRECTORY \"${CMAKE_BINARY_DIR}/bin\")\n\n";
+    // ======================================================
+
     if (config.isQt) {
         content += "find_package(Qt6 REQUIRED COMPONENTS Widgets)\n";
         content += "set(CMAKE_AUTOMOC ON)\n";
